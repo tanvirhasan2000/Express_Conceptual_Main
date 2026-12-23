@@ -34,16 +34,16 @@ const createBook: RequestHandler = async (req, res) => {
         });
     }
 };
-const getBook:RequestHandler=async(req,res)=>{
+const getBook: RequestHandler = async (req, res) => {
     try {
         const result = await bookServices.getBooks(req.query.search as string);
 
         res.status(200).json({
-                success: false,
-                message: "books retrived successfully ",
-                data:result
-            });
-        
+            success: false,
+            message: "books retrived successfully ",
+            data: result
+        });
+
     } catch (error) {
         console.error(error);
         res.status(500).json({
@@ -52,7 +52,43 @@ const getBook:RequestHandler=async(req,res)=>{
         });
     }
 }
+const updateBook: RequestHandler = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const result = await bookServices.updateBook(id as string, req.body);
+
+        res.status(200).json({
+            success: false,
+            message: "Updated Book successfully ",
+            data: result
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: "Failed to Update books ",
+        });
+    }
+}
+const deleteBooks: RequestHandler = (req, res) => {
+    try {
+        const {id}=req.params;
+        bookServices.deleteBooks(id as string);
+        res.status(200).json({
+            success: false,
+            message: "Delete Book successfully ",
+            
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: "Failed to Update books ",
+        });
+    }
+}
 
 export const bookController = {
-    createBook, getBook
+    createBook, getBook, updateBook,deleteBooks
 };

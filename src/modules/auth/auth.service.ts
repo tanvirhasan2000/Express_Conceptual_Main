@@ -27,7 +27,8 @@ import { IUser } from "./auth.interface";
         const error = new Error("Invalid email or password");
         throw error;
     }
-    const token =jwtHelpers.generateToken({id:user.id,email:user.email,role:user.email});
+    
+    const token =jwtHelpers.generateToken({id:user.id,email:user.email,role:user.role});
     return {user,token} 
  }
 
