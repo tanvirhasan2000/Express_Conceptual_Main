@@ -6,7 +6,7 @@ import {authService} from "./auth.service";
 export const register: RequestHandler = async (req, res) => {
     try {
         const result =await authService.authRegister(req.body);
-
+        delete result.rows[0].password;
         res.status(201).json({
             success: true,
             message: "User registered successfully",
